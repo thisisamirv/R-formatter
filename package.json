@@ -2,7 +2,7 @@
     "name": "r-formatter",
     "displayName": "R Formatter",
     "description": "Format R source files in VS Code.",
-    "version": "0.1.4",
+    "version": "0.1.0",
     "publisher": "thisisamirv",
     "icon": "media/logo.png",
     "license": "SEE LICENSE IN LICENSE",
@@ -89,6 +89,12 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Enforce a single space after the # in comments."
+                },
+                "r-formatter.lineLength": {
+                    "type": "integer",
+                    "default": 80,
+                    "minimum": 40,
+                    "description": "Target line length (sets R's width option before formatting). styler uses this when deciding whether to break long lines."
                 }
             }
         },
@@ -115,6 +121,7 @@
         "test": "node --import tsx --test tests/**/*.test.ts",
         "watch": "tsc -w -p ./tsconfig.json",
         "vscode:prepublish": "npm run build",
+        "package": "vsce package",
         "package:marketplace": "npm run build && vsce package",
         "publish:marketplace": "npm run build && vsce publish"
     },

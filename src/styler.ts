@@ -9,6 +9,7 @@ export interface StylerOptions {
     indentBy?: number;
     includeRoxygenExamples?: boolean;
     startCommentsWithOneSpace?: boolean;
+    lineLength?: number;
 }
 
 function buildStyleFileCall(filePath: string, opts: StylerOptions): string {
@@ -28,7 +29,11 @@ function buildStyleFileCall(filePath: string, opts: StylerOptions): string {
     if (opts.startCommentsWithOneSpace !== undefined) {
         args.push(`start_comments_with_one_space = ${opts.startCommentsWithOneSpace ? 'TRUE' : 'FALSE'}`);
     }
-    return `styler::style_file(${args.join(', ')})`;
+    const styleCall = `styler::style_file(${args.join(', ')})`;
+    if (opts.lineLength !== undefined) {
+        return `options(width = ${opts.lineLength}L); ${styleCall}`;
+    }
+    return styleCall;
 }
 
 /**

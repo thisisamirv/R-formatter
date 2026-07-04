@@ -14,6 +14,7 @@ export class RFormatter implements vscode.DocumentFormattingEditProvider {
             indentBy: cfg.get<number>('indentBy', 2),
             includeRoxygenExamples: cfg.get<boolean>('includeRoxygenExamples', true),
             startCommentsWithOneSpace: cfg.get<boolean>('startCommentsWithOneSpace', false),
+            lineLength: cfg.get<number>('lineLength', 80),
         };
 
         try {
