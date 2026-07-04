@@ -3,13 +3,42 @@ import * as path from 'path';
 import * as fs from 'fs/promises';
 import { execFile } from 'child_process';
 
+export interface StylerOptions {
+    scope?: string;
+    strict?: boolean;
+    indentBy?: number;
+    includeRoxygenExamples?: boolean;
+    startCommentsWithOneSpace?: boolean;
+}
+
+function buildStyleFileCall(filePath: string, opts: StylerOptions): string {
+    const args: string[] = [JSON.stringify(filePath)];
+    if (opts.scope !== undefined) {
+        args.push(`scope = ${JSON.stringify(opts.scope)}`);
+    }
+    if (opts.strict !== undefined) {
+        args.push(`strict = ${opts.strict ? 'TRUE' : 'FALSE'}`);
+    }
+    if (opts.indentBy !== undefined) {
+        args.push(`indent_by = ${opts.indentBy}L`);
+    }
+    if (opts.includeRoxygenExamples !== undefined) {
+        args.push(`include_roxygen_examples = ${opts.includeRoxygenExamples ? 'TRUE' : 'FALSE'}`);
+    }
+    if (opts.startCommentsWithOneSpace !== undefined) {
+        args.push(`start_comments_with_one_space = ${opts.startCommentsWithOneSpace ? 'TRUE' : 'FALSE'}`);
+    }
+    return `styler::style_file(${args.join(', ')})`;
+}
+
 /**
  * Formats R source code using the styler package via Rscript.
  * Writes code to a temp file, calls `styler::style_file()`, and reads it back.
  */
 export function formatWithStyler(
     code: string,
-    rscriptPath: string = 'Rscript'
+    rscriptPath: string = 'Rscript',
+    options: StylerOptions = {}
 ): Promise<string> {
     const tmpFile = path.join(
         os.tmpdir(),
@@ -26,7 +55,7 @@ export function formatWithStyler(
                         [
                             '--vanilla',
                             '-e',
-                            `styler::style_file(${JSON.stringify(tmpFile)})`,
+                            buildStyleFileCall(tmpFile, options),
                         ],
                         (error, _stdout, stderr) => {
                             if (error) {

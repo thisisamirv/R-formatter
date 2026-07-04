@@ -2,8 +2,9 @@
     "name": "r-formatter",
     "displayName": "R Formatter",
     "description": "Format R source files in VS Code.",
-    "version": "0.1.0",
+    "version": "0.1.4",
     "publisher": "thisisamirv",
+    "icon": "media/logo.png",
     "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
@@ -25,18 +26,19 @@
     },
     "files": [
         "dist",
+        "media",
         "README.md",
         "LICENSE",
         "package.json"
     ],
     "engines": {
-        "vscode": "^1.120.0"
+        "vscode": "^1.125.0"
     },
     "categories": [
         "Formatters"
     ],
     "activationEvents": [
-        "onLanguage:r"
+        "onStartupFinished"
     ],
     "main": "./dist/extension.js",
     "contributes": {
@@ -47,6 +49,46 @@
                     "type": "string",
                     "default": "Rscript",
                     "description": "Path to the Rscript executable. Defaults to 'Rscript' (must be on PATH)."
+                },
+                "r-formatter.scope": {
+                    "type": "string",
+                    "default": "tokens",
+                    "enum": [
+                        "none",
+                        "spaces",
+                        "indention",
+                        "line_breaks",
+                        "tokens"
+                    ],
+                    "enumDescriptions": [
+                        "No transformations.",
+                        "Spacing between tokens on the same line only.",
+                        "Spacing and indentation.",
+                        "Spacing, indentation, and line breaks.",
+                        "All of the above plus token-level changes (most invasive)."
+                    ],
+                    "description": "How invasive the formatter should be."
+                },
+                "r-formatter.strict": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "When true, forces exactly one space or line break where required. When false, only adds spaces/breaks where there are none."
+                },
+                "r-formatter.indentBy": {
+                    "type": "integer",
+                    "default": 2,
+                    "minimum": 0,
+                    "description": "Number of spaces per indentation level."
+                },
+                "r-formatter.includeRoxygenExamples": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Whether to format code inside roxygen @examples blocks."
+                },
+                "r-formatter.startCommentsWithOneSpace": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enforce a single space after the # in comments."
                 }
             }
         },
@@ -73,12 +115,14 @@
         "test": "node --import tsx --test tests/**/*.test.ts",
         "watch": "tsc -w -p ./tsconfig.json",
         "vscode:prepublish": "npm run build",
-        "package:marketplace": "npm run build && npx -y @vscode/vsce@3.9.1 package",
-        "publish:marketplace": "npm run build && npx -y @vscode/vsce@3.9.1 publish"
+        "package:marketplace": "npm run build && vsce package",
+        "publish:marketplace": "npm run build && vsce publish"
     },
     "devDependencies": {
+        "@resvg/resvg-js": "^2.6.2",
         "@types/node": "^26.1",
         "@types/vscode": "^1.125",
+        "@vscode/vsce": "^3.9.2",
         "tsx": "^4.23",
         "typescript": "^6.0"
     }

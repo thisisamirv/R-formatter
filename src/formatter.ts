@@ -1,17 +1,23 @@
 import * as vscode from 'vscode';
-import { formatWithStyler } from './styler';
+import { formatWithStyler, StylerOptions } from './styler';
 
 export class RFormatter implements vscode.DocumentFormattingEditProvider {
     async provideDocumentFormattingEdits(
         document: vscode.TextDocument
     ): Promise<vscode.TextEdit[]> {
         const text = document.getText();
-        const rscriptPath = vscode.workspace
-            .getConfiguration('r-formatter')
-            .get<string>('rscriptPath', 'Rscript');
+        const cfg = vscode.workspace.getConfiguration('r-formatter');
+        const rscriptPath = cfg.get<string>('rscriptPath', 'Rscript');
+        const options: StylerOptions = {
+            scope: cfg.get<string>('scope', 'tokens'),
+            strict: cfg.get<boolean>('strict', true),
+            indentBy: cfg.get<number>('indentBy', 2),
+            includeRoxygenExamples: cfg.get<boolean>('includeRoxygenExamples', true),
+            startCommentsWithOneSpace: cfg.get<boolean>('startCommentsWithOneSpace', false),
+        };
 
         try {
-            const formatted = await formatWithStyler(text, rscriptPath);
+            const formatted = await formatWithStyler(text, rscriptPath, options);
             if (formatted === text) {
                 return [];
             }
