@@ -40,6 +40,16 @@
     ],
     "main": "./dist/extension.js",
     "contributes": {
+        "configuration": {
+            "title": "R Formatter",
+            "properties": {
+                "r-formatter.rscriptPath": {
+                    "type": "string",
+                    "default": "Rscript",
+                    "description": "Path to the Rscript executable. Defaults to 'Rscript' (must be on PATH)."
+                }
+            }
+        },
         "languages": [
             {
                 "id": "r",
