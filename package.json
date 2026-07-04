@@ -1,35 +1,30 @@
 {
-    "name": "vsduo-auth",
-    "displayName": "VSDuo Auth",
-    "description": "Manage Duo devices and approve Duo push requests from VS Code with VSDuo.",
-    "version": "0.5.0",
+    "name": "r-formatter",
+    "displayName": "R Formatter",
+    "description": "Format R source files in VS Code.",
+    "version": "0.1.0",
     "publisher": "thisisamirv",
-    "icon": "media/icon.png",
     "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
-        "url": "https://github.com/thisisamirv/VSDuo.git"
+        "url": "https://github.com/thisisamirv/R-formatter.git"
     },
-    "homepage": "https://github.com/thisisamirv/VSDuo",
+    "homepage": "https://github.com/thisisamirv/R-formatter",
     "bugs": {
-        "url": "https://github.com/thisisamirv/VSDuo/issues"
+        "url": "https://github.com/thisisamirv/R-formatter/issues"
     },
     "keywords": [
-        "duo",
-        "2fa",
-        "mfa",
-        "totp",
-        "authentication",
-        "security"
+        "r",
+        "formatter",
+        "format",
+        "language"
     ],
     "galleryBanner": {
-        "color": "#3B88C3",
-        "theme": "light"
+        "color": "#276DC3",
+        "theme": "dark"
     },
     "files": [
         "dist",
-        "media",
-        "node_modules",
         "README.md",
         "LICENSE",
         "package.json"
@@ -37,364 +32,44 @@
     "engines": {
         "vscode": "^1.120.0"
     },
-    "extensionKind": [
-        "ui"
-    ],
     "categories": [
-        "Other"
+        "Formatters"
     ],
     "activationEvents": [
-        "onCommand:opensshremotes.openEmptyWindow",
-        "onCommand:opensshremotes.openEmptyWindowInCurrentWindow",
-        "onCommand:opensshremotes.openEmptyWindowOnCurrentHost",
-        "onCommand:remote-internal.openRemoteSshTarget"
+        "onLanguage:r"
     ],
     "main": "./dist/extension.js",
     "contributes": {
-        "configuration": {
-            "title": "VSDuo",
-            "properties": {
-                "vsduo.refreshIntervalSeconds": {
-                    "type": "number",
-                    "default": 15,
-                    "minimum": 5,
-                    "description": "How often the extension refreshes pending Duo transactions for the active device."
-                },
-                "vsduo.remoteHelperPort": {
-                    "type": "number",
-                    "default": 47631,
-                    "minimum": 1024,
-                    "maximum": 65535,
-                    "description": "Localhost port used by the VSDuo Remote SSH helper browser page."
-                },
-                "vsduo.remoteHelperAutoStart": {
-                    "type": "string",
-                    "default": "backgroundAndOpen",
-                    "enum": [
-                        "off",
-                        "background",
-                        "backgroundAndOpen"
-                    ],
-                    "markdownEnumDescriptions": [
-                        "Do not auto-start the Remote SSH helper during a VSDuo SSH connect flow.",
-                        "Start the Remote SSH helper in the background when VSDuo connects the current window to an SSH host. If the helper is not already running, VSDuo still opens the helper page once so it is available for the pending Duo prompt.",
-                        "Start the Remote SSH helper during a VSDuo SSH connect flow and always open its browser page."
-                    ],
-                    "description": "Controls whether VSDuo starts the Remote SSH helper automatically when you use VSDuo to connect the current window to an SSH host."
-                }
-            }
-        },
-        "commands": [
+        "languages": [
             {
-                "command": "vsduo.addDevice",
-                "title": "VSDuo: Add Device",
-                "icon": {
-                    "light": "media/actions/light/add-device.svg",
-                    "dark": "media/actions/dark/add-device.svg"
-                }
-            },
-            {
-                "command": "vsduo.refreshTransactions",
-                "title": "VSDuo: Refresh Transactions",
-                "icon": {
-                    "light": "media/actions/light/refresh.svg",
-                    "dark": "media/actions/dark/refresh.svg"
-                }
-            },
-            {
-                "command": "vsduo.refreshHosts",
-                "title": "VSDuo: Refresh Hosts",
-                "icon": {
-                    "light": "media/actions/light/refresh.svg",
-                    "dark": "media/actions/dark/refresh.svg"
-                }
-            },
-            {
-                "command": "vsduo.addSshHost",
-                "title": "VSDuo: Add SSH Host",
-                "icon": {
-                    "light": "media/actions/light/add.svg",
-                    "dark": "media/actions/dark/add.svg"
-                }
-            },
-            {
-                "command": "vsduo.showRemoteSshDiagnostics",
-                "title": "VSDuo: Show Remote SSH Diagnostics"
-            },
-            {
-                "command": "vsduo.copyRemoteSshDiagnostics",
-                "title": "VSDuo: Copy Remote SSH Diagnostics",
-                "icon": {
-                    "light": "media/actions/light/clipboard.svg",
-                    "dark": "media/actions/dark/clipboard.svg"
-                }
-            },
-            {
-                "command": "vsduo.startRemoteHelper",
-                "title": "VSDuo: Start Remote SSH Helper"
-            },
-            {
-                "command": "vsduo.connectCurrentWindowToSshHost",
-                "title": "VSDuo: Connect Current Window to SSH Host",
-                "icon": {
-                    "light": "media/actions/light/connect.svg",
-                    "dark": "media/actions/dark/connect.svg"
-                }
-            },
-            {
-                "command": "vsduo.openRemoteHelper",
-                "title": "VSDuo: Open Remote SSH Helper"
-            },
-            {
-                "command": "vsduo.stopRemoteHelper",
-                "title": "VSDuo: Stop Remote SSH Helper"
-            },
-            {
-                "command": "vsduo.setActiveDevice",
-                "title": "VSDuo: Set Active Device",
-                "icon": {
-                    "light": "media/actions/light/check.svg",
-                    "dark": "media/actions/dark/check.svg"
-                }
-            },
-            {
-                "command": "vsduo.renameDevice",
-                "title": "VSDuo: Rename Device",
-                "icon": {
-                    "light": "media/actions/light/rename.svg",
-                    "dark": "media/actions/dark/rename.svg"
-                }
-            },
-            {
-                "command": "vsduo.removeDevice",
-                "title": "VSDuo: Remove Device",
-                "icon": {
-                    "light": "media/actions/light/remove.svg",
-                    "dark": "media/actions/dark/remove.svg"
-                }
-            },
-            {
-                "command": "vsduo.approveTransaction",
-                "title": "VSDuo: Approve Transaction",
-                "icon": {
-                    "light": "media/actions/light/approve.svg",
-                    "dark": "media/actions/dark/approve.svg"
-                }
-            },
-            {
-                "command": "vsduo.denyTransaction",
-                "title": "VSDuo: Deny Transaction",
-                "icon": {
-                    "light": "media/actions/light/deny.svg",
-                    "dark": "media/actions/dark/deny.svg"
-                }
-            },
-            {
-                "command": "vsduo.copyTotp",
-                "title": "VSDuo: Copy TOTP",
-                "icon": {
-                    "light": "media/actions/light/clipboard.svg",
-                    "dark": "media/actions/dark/clipboard.svg"
-                }
-            },
-            {
-                "command": "vsduo.importData",
-                "title": "VSDuo: Import Data"
-            },
-            {
-                "command": "vsduo.exportData",
-                "title": "VSDuo: Export Data"
-            },
-            {
-                "command": "vsduo.exportTotpUris",
-                "title": "VSDuo: Export TOTP URIs"
-            },
-            {
-                "command": "vsduo.clearData",
-                "title": "VSDuo: Clear Data"
+                "id": "r",
+                "extensions": [
+                    ".R",
+                    ".r",
+                    ".Rmd",
+                    ".rmd"
+                ]
             }
         ],
-        "viewsContainers": {
-            "activitybar": [
-                {
-                    "id": "vsduo",
-                    "title": "VSDuo",
-                    "icon": "media/icon.svg"
-                }
-            ]
-        },
-        "views": {
-            "vsduo": [
-                {
-                    "id": "vsduo.devices",
-                    "name": "Devices",
-                    "icon": "media/icon.svg"
-                },
-                {
-                    "id": "vsduo.transactions",
-                    "name": "Pending Transactions",
-                    "icon": "media/icon.svg"
-                },
-                {
-                    "id": "vsduo.hosts",
-                    "name": "Hosts",
-                    "icon": "media/icon.svg"
-                }
-            ]
-        },
-        "menus": {
-            "view/title": [
-                {
-                    "command": "vsduo.addDevice",
-                    "when": "view == vsduo.devices",
-                    "group": "navigation"
-                },
-                {
-                    "command": "vsduo.refreshTransactions",
-                    "when": "view == vsduo.transactions",
-                    "group": "navigation"
-                },
-                {
-                    "command": "vsduo.refreshHosts",
-                    "when": "view == vsduo.hosts",
-                    "group": "navigation"
-                },
-                {
-                    "command": "vsduo.addSshHost",
-                    "when": "view == vsduo.hosts",
-                    "group": "navigation@1"
-                },
-                {
-                    "command": "vsduo.copyRemoteSshDiagnostics",
-                    "when": "view == vsduo.hosts",
-                    "group": "navigation@2"
-                }
-            ],
-            "view/item/context": [
-                {
-                    "command": "vsduo.setActiveDevice",
-                    "when": "view == vsduo.devices && viewItem == vsduo.device",
-                    "group": "inline"
-                },
-                {
-                    "command": "vsduo.setActiveDevice",
-                    "when": "view == vsduo.devices && viewItem == vsduo.deviceHasTotp",
-                    "group": "inline"
-                },
-                {
-                    "command": "vsduo.copyTotp",
-                    "when": "view == vsduo.devices && viewItem == vsduo.deviceHasTotp",
-                    "group": "inline"
-                },
-                {
-                    "command": "vsduo.renameDevice",
-                    "when": "view == vsduo.devices && viewItem == vsduo.device",
-                    "group": "navigation@1"
-                },
-                {
-                    "command": "vsduo.renameDevice",
-                    "when": "view == vsduo.devices && viewItem == vsduo.deviceHasTotp",
-                    "group": "navigation@1"
-                },
-                {
-                    "command": "vsduo.removeDevice",
-                    "when": "view == vsduo.devices && viewItem == vsduo.device",
-                    "group": "navigation@2"
-                },
-                {
-                    "command": "vsduo.removeDevice",
-                    "when": "view == vsduo.devices && viewItem == vsduo.deviceHasTotp",
-                    "group": "navigation@2"
-                },
-                {
-                    "command": "vsduo.approveTransaction",
-                    "when": "view == vsduo.transactions && viewItem == vsduo.transaction",
-                    "group": "inline"
-                },
-                {
-                    "command": "vsduo.denyTransaction",
-                    "when": "view == vsduo.transactions && viewItem == vsduo.transaction",
-                    "group": "inline@2"
-                },
-                {
-                    "command": "vsduo.connectCurrentWindowToSshHost",
-                    "when": "view == vsduo.hosts && viewItem == vsduo.hostConnectAction",
-                    "group": "inline"
-                }
-            ],
-            "commandPalette": [
-                {
-                    "command": "vsduo.addDevice"
-                },
-                {
-                    "command": "vsduo.refreshTransactions"
-                },
-                {
-                    "command": "vsduo.refreshHosts"
-                },
-                {
-                    "command": "vsduo.addSshHost"
-                },
-                {
-                    "command": "vsduo.showRemoteSshDiagnostics"
-                },
-                {
-                    "command": "vsduo.copyRemoteSshDiagnostics"
-                },
-                {
-                    "command": "vsduo.startRemoteHelper"
-                },
-                {
-                    "command": "vsduo.connectCurrentWindowToSshHost"
-                },
-                {
-                    "command": "vsduo.openRemoteHelper"
-                },
-                {
-                    "command": "vsduo.stopRemoteHelper"
-                },
-                {
-                    "command": "vsduo.setActiveDevice"
-                },
-                {
-                    "command": "vsduo.renameDevice"
-                },
-                {
-                    "command": "vsduo.removeDevice"
-                },
-                {
-                    "command": "vsduo.importData"
-                },
-                {
-                    "command": "vsduo.exportData"
-                },
-                {
-                    "command": "vsduo.exportTotpUris"
-                },
-                {
-                    "command": "vsduo.clearData"
-                }
-            ]
-        }
+        "commands": [
+            {
+                "command": "r-formatter.formatDocument",
+                "title": "R Formatter: Format Document"
+            }
+        ]
     },
     "scripts": {
         "build": "tsc -p ./tsconfig.json",
         "test": "node --import tsx --test tests/**/*.test.ts",
         "watch": "tsc -w -p ./tsconfig.json",
         "vscode:prepublish": "npm run build",
-        "package": "npm run build && node scripts/package-vsix.cjs",
         "package:marketplace": "npm run build && npx -y @vscode/vsce@3.9.1 package",
         "publish:marketplace": "npm run build && npx -y @vscode/vsce@3.9.1 publish"
     },
-    "dependencies": {
-        "otplib": "^13.4.0",
-        "ssh-config": "^5.1.0"
-    },
     "devDependencies": {
-        "@types/node": "^25.9.0",
-        "@types/vscode": "^1.120.0",
-        "tsx": "^4.22.2",
-        "typescript": "^6.0.3",
-        "yazl": "^3.3.1"
+        "@types/node": "^26.1",
+        "@types/vscode": "^1.125",
+        "tsx": "^4.23",
+        "typescript": "^6.0"
     }
 }
