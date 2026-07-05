@@ -7,6 +7,7 @@ export interface StylerOptions {
     scope?: string;
     strict?: boolean;
     indentBy?: number;
+    fixContinuationIndent?: boolean;
     includeRoxygenExamples?: boolean;
     startCommentsWithOneSpace?: boolean;
     lineLength?: number;
@@ -34,6 +35,25 @@ function buildStyleFileCall(filePath: string, opts: StylerOptions): string {
         return `options(width = ${opts.lineLength}L); ${styleCall}`;
     }
     return styleCall;
+}
+
+/**
+ * styler's tidyverse_style hard-codes a +2 continuation indent for function
+ * definition and call arguments regardless of indent_by. After formatting, any
+ * line whose leading-space count satisfies `spaces % indentBy === 2` (and
+ * indentBy > 2) is a continuation line that was left at k*indentBy+2; shift it
+ * to (k+1)*indentBy so all indentation is consistent.
+ */
+function fixContinuationIndent(code: string, indentBy: number | undefined): string {
+    if (!indentBy || indentBy <= 2) return code;
+    return code.replace(/^( +)/gm, (_, spaces: string) => {
+        const n = spaces.length;
+        if (n % indentBy === 2) {
+            const k = Math.floor((n - 2) / indentBy);
+            return ' '.repeat((k + 1) * indentBy);
+        }
+        return spaces;
+    });
 }
 
 /**
@@ -73,6 +93,11 @@ export function formatWithStyler(
                 })
         )
         .then(() => fs.readFile(tmpFile, 'utf8'))
+        .then(result =>
+            options.fixContinuationIndent !== false
+                ? fixContinuationIndent(result, options.indentBy)
+                : result
+        )
         .finally(() => fs.unlink(tmpFile).catch(() => { }));
 }
 

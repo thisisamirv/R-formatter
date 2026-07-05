@@ -2,7 +2,7 @@
     "name": "r-formatter",
     "displayName": "R Formatter",
     "description": "Format R source files in VS Code.",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "publisher": "thisisamirv",
     "icon": "media/logo.png",
     "license": "SEE LICENSE IN LICENSE",
@@ -80,6 +80,11 @@
                     "minimum": 0,
                     "description": "Number of spaces per indentation level."
                 },
+                "r-formatter.fixContinuationIndent": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "When true, adjusts function argument and call argument indentation to match indentBy. styler hard-codes a 2-space continuation indent regardless of indentBy; this post-processes the output to make all indentation consistent."
+                },
                 "r-formatter.includeRoxygenExamples": {
                     "type": "boolean",
                     "default": true,
@@ -126,10 +131,10 @@
         "publish:marketplace": "npm run build && vsce publish"
     },
     "devDependencies": {
-        "@resvg/resvg-js": "^2.6.2",
+        "@resvg/resvg-js": "^2.6",
         "@types/node": "^26.1",
         "@types/vscode": "^1.125",
-        "@vscode/vsce": "^3.9.2",
+        "@vscode/vsce": "^3.9",
         "tsx": "^4.23",
         "typescript": "^6.0"
     }
